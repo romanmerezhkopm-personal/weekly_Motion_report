@@ -1,0 +1,28 @@
+# The repository is public (GitHub Pages needs it on the Free plan). Nothing with names or hours
+# goes in: the hooks in .githooks block it even if a file below is added by force.
+
+# Asana PAT token - never commit
+asana_pat.txt
+
+# Password of the report pages (publish_report.py) - never commit; pass it to people outside git
+report_password.txt
+
+# Plain reports: names and hours. Only the encrypted copy in docs/ is committed (publish_report.py)
+/Motion_report_*.html
+
+# Month data files (motion_time_data_<YYYY-MM>.json): employee names, hours, task details
+*.json
+# ...but not the config the repo needs, there is no data in it: the StatiCrypt salt (it is inside
+# every encrypted page anyway) and the pinned StatiCrypt version
+!/.staticrypt.json
+!/package.json
+!/package-lock.json
+
+# npm ci restores it from package-lock.json
+node_modules/
+
+# Test fixtures: local only - real Asana samples and the plain November report with names and hours
+fixtures/
+
+# Python bytecode (publish_report.py imported by test_publish.py)
+__pycache__/

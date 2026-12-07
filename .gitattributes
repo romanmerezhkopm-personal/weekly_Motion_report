@@ -1,0 +1,5 @@
+# Hooks run under sh: CRLF from core.autocrlf on a Windows checkout would break them.
+.githooks/* text eol=lf
+# Encrypted pages: stored and checked out byte for byte, so the page GitHub Pages serves equals
+# docs/ on disk (the check after a push compares SHA-256).
+docs/*.html -text

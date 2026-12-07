@@ -1,0 +1,9 @@
+#!/bin/sh
+# The repo is public: block a push whose new commits carry a plain report page or a name of a real
+# person anywhere in their files or messages - also commits made with --no-verify or before the hooks
+# were on. $1 = remote name; git gives the refs on stdin, both checks read the same copy.
+root="$(git rev-parse --show-toplevel)" || exit 1
+g="${GUARDRAILS_DIR:-$root/../guardrails}"
+refs="$(cat)"
+printf '%s\n' "$refs" | python -I "$g/encrypted_page_guard.py" pre-push "$root" "$1" || exit 1
+printf '%s\n' "$refs" | python -I "$root/names_guard.py" pre-push "$1" || exit 1

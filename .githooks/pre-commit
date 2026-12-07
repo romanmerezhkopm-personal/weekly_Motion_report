@@ -1,0 +1,10 @@
+#!/bin/sh
+# The repo is public: block a commit that carries a plain report page, a credential or a name of a
+# real person. Engines: ../guardrails (encrypted_page_guard.py, secret_scan.py, known_names_guard.py;
+# GUARDRAILS_DIR overrides - the test). No engine, no python or no local names = blocked.
+# On: git config core.hooksPath .githooks  (publish_report.py refuses to run without it)
+root="$(git rev-parse --show-toplevel)" || exit 1
+g="${GUARDRAILS_DIR:-$root/../guardrails}"
+python -I "$g/encrypted_page_guard.py" staged "$root" || exit 1
+python -I "$g/secret_scan.py" staged "$root" || exit 1
+python -I "$root/names_guard.py" staged || exit 1

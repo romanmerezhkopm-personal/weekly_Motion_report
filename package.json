@@ -1,0 +1,8 @@
+{
+  "name": "weekly_motion_report",
+  "private": true,
+  "description": "StatiCrypt for publish_report.py: encrypts the Motion report pages before they go to GitHub Pages. Version is pinned exactly; install with: npm ci",
+  "dependencies": {
+    "staticrypt": "3.5.4"
+  }
+}
